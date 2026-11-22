@@ -1,7 +1,8 @@
 ---
 name: verify
 description: >
-  Prove a change really works before calling it done, on any kind of project: website, web app, backend, Telegram bot, automation, script, or AI agent. Use after every meaningful build, fix, or refactor and before committing, and whenever the user says verify, test this, QA, check it works, smoke test, make sure nothing broke, or try it like a real user. Runs automatic checks, a fresh-eyes review for leftovers and glued-on fixes, and an unbiased tester, then reports in plain language. Never touches real money or real customers.
+  Prove a change really works on any kind of project: website, web app, backend, Telegram bot, automation, script, or AI agent. Runs only when the user calls /verify. Runs automatic checks, a fresh-eyes review for leftovers and glued-on fixes, and an unbiased tester, then reports in plain language. Never touches real money or real customers.
+disable-model-invocation: true
 ---
 
 # Verify
