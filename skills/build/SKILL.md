@@ -50,7 +50,7 @@ For frontend work, choose **one** skill for the task and follow its workflow. Ho
 
 Do not combine these design skills or stack their visual rules; they contain conflicting requirements. Use Hallmark on an existing design only when the user explicitly requests it. Preserve the project's established design system when making focused changes.
 
-**Frontend-only work stops here after applying the shared requirements.** Do not create or require `SPEC.md`, run the backend interview, or impose the backend tests-first protocol on a website, landing page, or UI-only change. Use the selected frontend skill's planning and validation, verify the result in a real browser with desktop and mobile screenshots, inspect those screenshots, and record the change and verification in `changelog.md`. The shared principles still apply on every iteration.
+**Frontend-only work stops here after applying the shared requirements.** Do not create or require `SPEC.md`, run the backend interview, or impose the backend tests-first protocol on a website, landing page, or UI-only change. Use the selected frontend skill's planning and validation, verify the result with the [verify](../verify/SKILL.md) skill, including a real browser with desktop and mobile screenshots, inspect those screenshots, and record the change and verification in `changelog.md`. The shared principles still apply on every iteration.
 
 For a project with both frontend and backend work, route the UI to one frontend skill and apply the protocol below only to the backend portion. A backend `SPEC.md` may document the interfaces the UI depends on; it does not turn UI work into a backend workflow. A page that only uses an existing API remains frontend work unless backend changes are also needed.
 
@@ -194,6 +194,8 @@ Remaining: {unverified/blocked items, if any}
 ```
 
 If something failed and couldn't be resolved, say exactly which line, why, and the options — don't quietly relax the contract. "Any of these = not done" means what it says.
+
+Run the [verify](../verify/SKILL.md) skill as this final check; its report supplies the evidence above.
 
 Finish the concise `changelog.md` entry. Keep implementation, verification, deployment, and customer enablement distinct. Do not add a Status section or delivery report to `SPEC.md`.
 
