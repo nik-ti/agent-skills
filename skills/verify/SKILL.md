@@ -61,11 +61,13 @@ If a check fails because of the change, stop and hand it to the builder. If it f
 
 Tests can't catch this one: every piece works, yet together they don't fit. AI tends to glue a fix on top of what exists instead of reshaping it, like a new feature sitting under an old sentence that now repeats it.
 
-Spawn one fresh agent using the **Leftovers reviewer** brief in [references/fresh-eyes.md](references/fresh-eyes.md). For anything visible, capture before and after screenshots at phone and desktop sizes. If "before" no longer exists locally, use a clean checkout of the previous commit or the live page, read-only. Without a browser, give it the old and new page source and report the visual check as not done.
+Spawn one fresh agent using the **Leftovers reviewer** brief in [references/fresh-eyes.md](references/fresh-eyes.md), and include dryer's results from Step 2. For anything visible, capture before and after screenshots at phone and desktop sizes. If "before" no longer exists locally, use a clean checkout of the previous commit or the live page, read-only. Without a browser, give it the old and new page source and report the visual check as not done.
 
 ## Step 4: Fresh-eyes tester
 
-Spawn one fresh agent using the brief that fits in [references/fresh-eyes.md](references/fresh-eyes.md): **Customer tester** for anything people click, **Breaker** for backend and automation, or both for a full-stack feature. Tell it nothing about how you built the change or what you worry about. Your reasoning is exactly the bias it exists to avoid. If it needs to run anything, give it a local address or a secret-free copy of the project, never the real folder with its keys.
+Spawn one fresh agent using the brief that fits in [references/fresh-eyes.md](references/fresh-eyes.md): **Customer tester** for anything people click, **Breaker** for backend, automation, and misuse of an interface, or both for a full-stack feature. Tell it nothing about how you built the change or what you worry about. Your reasoning is exactly the bias it exists to avoid. Give testers a local address or a secret-free copy of the project, never the real folder with its keys.
+
+The Breaker must run as the locked-down `verify-breaker` agent. Run `sh scripts/install-breaker-agent.sh` first. If that agent isn't available yet, ask the user to start a new session, and report the Breaker as "Couldn't check" rather than using a general agent.
 
 ## Step 5: Confirm findings, then report
 

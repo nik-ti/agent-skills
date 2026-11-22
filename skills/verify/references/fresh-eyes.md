@@ -6,14 +6,14 @@ Give each agent only what its brief lists. Don't include your reasoning, your pl
 
 ## Leftovers reviewer
 
-**Give it:** the user's request in their words, the diff, and before and after screenshots if anything is visible.
+**Give it:** the user's request in their words, the diff, dryer's results, and before and after screenshots if anything is visible.
 
 > Someone made this change. Judge how well it fits with what was already there. AI changes often add something new without removing what it replaced.
 >
 > Look for:
 > - Text, labels, or sections that now repeat, contradict, or no longer make sense next to the new thing
 > - Old code, settings, buttons, or routes the change made unnecessary
-> - A second way of doing something the project already does
+> - A second way of doing something the project already does, including any near-copies dryer flagged that are real duplication
 > - A patch around a problem where a small redesign would fit better
 > - Spacing, hierarchy, or layout that looks bolted on
 >
@@ -33,13 +33,11 @@ Give each agent only what its brief lists. Don't include your reasoning, your pl
 
 ## Breaker
 
-**Give it:** the product agreement or request, and a safe way to run the system (commands, test environment, sample inputs). Do not give it the implementation or your explanation of it.
+Use the `verify-breaker` agent, whose instructions and safety guard are built in. It can only reach localhost and one prepared test command.
 
-> Your job is to make this system misbehave, using it only from the outside: its commands, API, or messages. Start from what it promises, then try:
-> - Empty, huge, malformed, and surprising inputs
-> - The same action twice, or two at once
-> - Stopping halfway and running again
-> - A dependency that fails, times out, or returns nonsense
-> - Someone doing what they aren't allowed to do
->
-> Treat a clean error as a pass. Report wrong results, crashes, duplicates, lost data, silent failures, and misleading messages. For each one, give exact steps to reproduce it and what you observed.
+**Prepare it:**
+
+1. Start the system from a secret-free copy with `scripts/run-without-secrets.sh`, on localhost, using a temporary or test database.
+2. If it has no web address, such as a script or bot handler, write a `breaker-entry.sh` in a temporary folder that runs one action in that copy and passes along its arguments.
+
+**Give it:** the product agreement or request, the local address or the path to `breaker-entry.sh`, test sign-in details if there's an interface, and sample inputs. Do not give it the implementation or your explanation of it.
