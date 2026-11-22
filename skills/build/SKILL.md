@@ -202,3 +202,5 @@ Finish the concise `changelog.md` entry. Keep implementation, verification, depl
 - [references/principles.md](references/principles.md) — mandatory foundation for every change and every iteration, frontend and backend alike.
 - `references/spec-template.md` — the product-agreement-only skeleton and acceptance-criteria guidance.
 - `references/gotchas-*.md` — backend and non-frontend checklists for Step 3 (see table above). `gotchas-website.md` is not part of this backend protocol.
+- `scripts/install-quality-tools.sh` — installs crapper, dryer, and mutator on this machine if they are missing.
+- `scripts/run-mutator-safely.sh` — the only allowed way to run mutator: a throwaway copy with no secrets or live data.

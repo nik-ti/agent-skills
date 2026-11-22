@@ -96,6 +96,12 @@ Every time you are asked to make a change follow:
 * The test calls the code the way its user does and checks the result that user would see.
 * If the test would still pass when every function returned nothing, throw it out.
 
+## Code Quality Tools
+
+* Before using crapper, dryer, or mutator, run `sh <build skill folder>/scripts/install-quality-tools.sh`. It installs anything missing and does nothing otherwise.
+* Their commands are in `~/.local/share/code-quality-tools/bin/`.
+* Point them at the code you changed, not the whole project.
+
 ## Crapper
 
 * Use the crapper tool
@@ -108,7 +114,8 @@ Every time you are asked to make a change follow:
 
 ## Mutator
 
-* Use the mutator tool
+* Use the mutator tool only through `sh <build skill folder>/scripts/run-mutator-safely.sh`, from the project root. Never run it directly: it re-runs the tests many times and can flip a safety check, so it must not be able to reach real credentials, money, or customers.
+* Run it on critical logic you changed, and only when that code's tests work offline. If they need a live service, report it as not checked.
 * Cover the uncovered.
 * Kill the survivors.
 * Delete dead code.
