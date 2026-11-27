@@ -12,6 +12,12 @@
       "prompt": "https://www.youtube.com/@AnufrievNikita  (interview answers: video Qt3cNpDKg1s, about 3 hours in Russian; deep read; someone building trading bots, doc in English)",
       "expected_output": "A deep English read merged by idea across the episode's guests, built from chunked notes, passing check_doc.py, flagging the sponsor conflict",
       "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "a large AI automation channel: how do they do outreach?",
+      "expected_output": "Confirms the goal by asking, searches transcripts (not only titles) for relevant videos and confirms them, keeps notes in notes-<topic>/, writes a doc that answers the question directly, lists gaps and says how many videos were searched",
+      "files": []
     }
   ]
 }

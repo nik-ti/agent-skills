@@ -23,6 +23,17 @@ These are targets for rich material. Thin sources give a shorter doc, and the do
 5. **What to do with this**, if the material is practical.
 6. **Sources.** The assembler builds this list. Put any caveats, such as caption gaps or how thin the material was, in `{{SOURCE_NOTES}}`.
 
+## Focused docs
+
+When the goal is one question, the structure above bends around the answer:
+
+- **Title and framing:** state the question, e.g. "Notes on <channel>: how they do outreach". Say how many videos were searched and how many had something to say.
+- **The short version:** answer the question directly, then the key points behind the answer.
+- **Sections:** one per method, approach or part of the answer, not one per guest. Say who does it which way, with their specifics: tools, steps, numbers, results.
+- **Gaps:** a short section on what the videos don't say or only hint at, so silence isn't mistaken for an answer. Anything you add to fill a gap goes in a labelled box.
+
+The reading times are ceilings here. If the evidence fills 5 minutes of a 30-minute request, write 5 good minutes and say why.
+
 ## Teaching well
 
 - Start each section from the question or problem the concept answers, then build the idea up. Define a term the first time it appears.
