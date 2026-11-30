@@ -98,6 +98,8 @@ Every time you are asked to make a change follow:
 
 ## Code Quality Tools
 
+* Run crapper, dryer and mutator only for significant backend or logic changes (new features, risky refactors), not for small fixes, copy edits or frontend-only work.
+
 * Before using crapper, dryer, or mutator, run `sh <build skill folder>/scripts/install-quality-tools.sh`. It installs anything missing and does nothing otherwise.
 * Their commands are in `~/.local/share/code-quality-tools/bin/`.
 * Point them at the code you changed, not the whole project.
