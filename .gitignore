@@ -11,3 +11,6 @@ skills/stageshow/playground/dist/
 
 # Skills auto-synced by Claude Code (managed, not ours)
 skills/synced/
+
+# Skills Claude Code moved to trash (managed, not ours)
+skills/.trash/
