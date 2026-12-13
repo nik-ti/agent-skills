@@ -40,15 +40,7 @@ Example entry:
 
 **The numbered build protocol (in [references/backend-protocol.md](references/backend-protocol.md)) is only for backend and other non-frontend work.** Frontend work follows the shared principles, documentation/changelog requirements above, and one frontend design skill.
 
-For frontend work, choose **one** skill for the task and follow its workflow. Honor the user's named skill first; otherwise select by scope:
-
-| Frontend task | Skill |
-|---|---|
-| New website, landing page, or new page needing a complete design direction | [hallmark](../hallmark/SKILL.md) |
-| UI/UX design system, palette and typography selection, or UX guidance across platforms and frameworks | [ui-ux-pro-max](../ui-ux-pro-max/README.md) |
-| Changes to an existing design, general UI work, or a focused visual improvement | [frontend-design](../frontend-design/SKILL.md) |
-
-Do not combine these design skills or stack their visual rules; they contain conflicting requirements. Use Hallmark on an existing design only when the user explicitly requests it. Preserve the project's established design system when making focused changes.
+For frontend work, use one of the dedicated frontend design skills in the skills folder and follow its workflow. Use the one the user names; otherwise pick the one that fits the task. Use one at a time, since their visual rules can conflict. Preserve the project's established design system when making focused changes.
 
 **Frontend-only work stops here after applying the shared requirements.** Do not create or require `SPEC.md`, run the backend interview, or impose the backend tests-first protocol on a website, landing page, or UI-only change. Use the selected frontend skill's planning and validation, verify the result in a real browser with desktop and mobile screenshots, inspect those screenshots, and record the change and verification in `changelog.md`. For a significant change, suggest that the user run `/verify`; do not run it yourself. The shared principles still apply on every iteration.
 
