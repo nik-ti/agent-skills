@@ -179,6 +179,6 @@ Remaining: {unverified/blocked items, if any}
 
 If something failed and couldn't be resolved, say exactly which line, why, and the options — don't quietly relax the contract. "Any of these = not done" means what it says.
 
-For a significant change, suggest that the user run `/verify` for a deeper independent check. It is manual, so do not run it yourself.
+After a significant change, end your reply by asking: "Want me to run verify?" (a deeper independent check). Run the verify skill only if the user says yes; skip the offer for small tweaks and mid-way rounds.
 
 Finish the concise `changelog.md` entry. Keep implementation, verification, deployment, and customer enablement distinct. Do not add a Status section or delivery report to `SPEC.md`.

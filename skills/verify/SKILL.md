@@ -1,8 +1,7 @@
 ---
 name: verify
 description: >
-  Prove a change really works on any kind of project: website, web app, backend, Telegram bot, automation, script, or AI agent. Runs only when the user calls /verify. Runs automatic checks, a fresh-eyes review for leftovers and glued-on fixes, and an unbiased tester, then reports in plain language. Never touches real money or real customers.
-disable-model-invocation: true
+  Prove a change really works on any kind of project: website, web app, backend, Telegram bot, automation, script, or AI agent. Runs when the user calls /verify, or after the user says yes to Claude's offer to run it; never start it without one of those. Runs automatic checks, a fresh-eyes review for leftovers and glued-on fixes, and an unbiased tester, then reports in plain language. Never touches real money or real customers.
 ---
 
 # Verify
