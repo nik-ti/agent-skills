@@ -1,7 +1,7 @@
 ---
 name: build
 description: >
-  Start here before any build, change, fix, refactor, or improvement, including websites and landing pages. Apply references/principles.md throughout every iteration and maintain a concise project-root changelog.md for real, ongoing products (apps, websites, bots, services), not for skills, notes, research, quick experiments, or config tweaks. Websites and frontend do not require SPEC.md; route them to one appropriate design skill. For backend and other non-frontend work, ask thoughtful gap-driven questions, research existing solutions, define a product agreement in SPEC.md with specific success and failure criteria, then test and build in phases. For mixed projects, apply that protocol only to the non-frontend portion. Keep plans and progress outside SPEC.md. If the user asks to skip planning, still apply the shared principles, changelog rule, and scope routing.
+  Start here before any build, change, fix, refactor, or improvement, including websites and landing pages. Apply references/principles.md throughout every iteration and maintain a concise project-root changelog.md for real, ongoing products (apps, websites, bots, services), not for skills, notes, research, quick experiments, or config tweaks. Websites and frontend do not require SPEC.md; route them to one appropriate design skill. For backend and other non-frontend work, pick a track (new product, new build, or change to an existing project); for new products check the market first; research existing solutions before interviewing; interview with a short decision list; define a product agreement in SPEC.md with specific success and failure criteria, then test and build in phases. For mixed projects, apply that protocol only to the non-frontend portion. Keep plans and progress outside SPEC.md. If the user asks to skip planning, still apply the shared principles, changelog rule, and scope routing.
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, Task, Agent, WebSearch, WebFetch, AskUserQuestion
 ---
 
@@ -56,13 +56,13 @@ For a project with both frontend and backend work, route the UI to one frontend 
 
 ## Backend and non-frontend work: the build protocol
 
-For backend and other non-frontend work (or the backend part of a mixed project), read [references/backend-protocol.md](references/backend-protocol.md) and follow it: the user interview, prior-art research, the gotcha pass, SPEC.md with SUCCESS/FAILURE criteria, tests before code, phased build and verification against the contract. Frontend-only work does not read it.
+For backend and other non-frontend work (or the backend part of a mixed project), read [references/backend-protocol.md](references/backend-protocol.md) and follow it: pick the track, understand the request, a market check for new products, research what already exists, the gotcha pass, a decision-list interview, SPEC.md with SUCCESS/FAILURE criteria, tests before code, phased build and verification against the contract. Frontend-only work does not read it.
 
 ## Reference files
 
-- [references/backend-protocol.md](references/backend-protocol.md): the full backend and non-frontend protocol (Steps 0 to 7), read only for that work.
+- [references/backend-protocol.md](references/backend-protocol.md): the full backend and non-frontend protocol (Steps 0 to 9), read only for that work.
 - [references/principles.md](references/principles.md) — mandatory foundation for every change and every iteration, frontend and backend alike.
 - `references/spec-template.md` — the product-agreement-only skeleton and acceptance-criteria guidance.
-- `references/gotchas-*.md` — backend and non-frontend checklists for Step 3 (see the table in references/backend-protocol.md). `gotchas-website.md` is not part of this backend protocol.
+- `references/gotchas-*.md` — backend and non-frontend checklists for Step 4 (see the table in references/backend-protocol.md). `gotchas-website.md` is not part of this backend protocol.
 - `scripts/install-quality-tools.sh` — installs crapper, dryer, and mutator on this machine if they are missing.
 - `scripts/run-mutator-safely.sh` — the only allowed way to run mutator: a throwaway copy with no secrets or live data.
