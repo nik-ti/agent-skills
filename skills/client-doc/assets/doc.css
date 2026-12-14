@@ -72,11 +72,11 @@ h3 { font-size: 12.5pt; line-height: 1.3; font-weight: 600; letter-spacing: -0.0
 .stats span { font-size: 8.5pt; color: var(--gray); }
 
 /* Numbered action cards: what to do, what it gives, a short why. */
-.step { display: grid; grid-template-columns: 34px 1fr; gap: 0 14px; padding: 16px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+.step { display: grid; grid-template-columns: 34px 1fr; gap: 0 14px; padding: 13px 0; border-top: 1px solid var(--line); break-inside: avoid; }
 .step-num { width: 34px; height: 26px; display: grid; place-items: center; font: 500 9pt var(--mono); color: var(--accent-ink);
   background: var(--tint); border: 1px solid var(--tint-line); border-radius: 4px; margin-top: 1px; }
 .step h3 { margin-bottom: 8px; }
-.field { display: grid; grid-template-columns: 1.15in 1fr; gap: 10px; margin: 0 0 5px; }
+.field { display: grid; grid-template-columns: 1.15in 1fr; gap: 10px; margin: 0 0 3px; }
 .field > span { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
 .field > p { margin: 0; }
 .tag { display: inline-block; vertical-align: 2px; margin-left: 6px; font: 500 7.5pt var(--mono); letter-spacing: 0.03em;
@@ -109,6 +109,9 @@ figure.shot.phone img { max-height: 4.6in; border-radius: 18px; }
 figcaption { font-size: 8.5pt; color: var(--gray); margin-top: 7px; }
 .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: end; break-inside: avoid; margin: 16px 0 20px; }
 .shots figure.shot { margin: 0; }
+.shots.row { grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-columns: none; gap: 12px; }
+.shots.row figure.shot img { max-height: 2.9in; border-radius: 12px; }
+.keep { break-inside: avoid; }
 
 /* Tables with hairlines only. */
 table.data { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 9.5pt; break-inside: avoid; }
@@ -118,10 +121,19 @@ table.data td { border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0; v
 table.data td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Closing block: a compact sign-off with contact details over a thin slice of the sunset. */
-.closing { margin-top: 18px; break-inside: avoid; text-align: center; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.closing { margin-top: 14px; break-inside: avoid; text-align: center; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .closing-text { padding: 16px 24px 0; }
 .closing h2 { font-size: 15pt; margin-bottom: 4px; }
 .closing p { color: var(--gray); max-width: 5.8in; margin: 0 auto 6px; }
 .contact { font-size: 9.5pt; color: var(--ink); }
 .contact span + span::before { content: "·"; margin: 0 9px; color: var(--muted); }
 .closing img { display: block; width: 100%; height: 0.62in; object-fit: cover; object-position: center 80%; image-rendering: pixelated; margin-top: 10px; }
+
+/* Source lines and issue lists (used by reports built from outside data, like site-audit) */
+.source { font-size: 8.5pt; color: var(--gray); margin: -4px 0 10px; }
+.issue { padding: 8px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+.issue-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.issue h3 { font-size: 11pt; margin-bottom: 1px; }
+.issue p { margin: 0; color: var(--ink); }
+.issue-meta { font-size: 8.5pt; color: var(--accent-ink); white-space: nowrap; }
+.shots.row.compact figure.shot img { max-height: 2.3in; }

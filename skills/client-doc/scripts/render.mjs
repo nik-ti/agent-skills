@@ -33,6 +33,7 @@ try {
   const problems = await page.evaluate(() => [
     ...[...document.images].filter(img => !img.complete || img.naturalWidth === 0).map(img => 'image did not load: ' + img.getAttribute('src')),
     ...(document.fonts.check('12px Geist') ? [] : ['Geist font did not load']),
+    ...(document.body.innerText.includes('[[') ? ['unfinished [[...]] notes are still in the document'] : []),
   ]);
   problems.forEach(problem => console.warn('WARNING', problem));
   await page.pdf({ path: output, printBackground: true, preferCSSPageSize: true });
