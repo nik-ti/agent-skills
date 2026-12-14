@@ -137,3 +137,21 @@ table.data td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .issue p { margin: 0; color: var(--ink); }
 .issue-meta { font-size: 8.5pt; color: var(--accent-ink); white-space: nowrap; }
 .shots.row.compact figure.shot img { max-height: 2.3in; }
+
+/* Quick report header: no cover page, the results start right away. */
+.report-head { margin-bottom: 16px; }
+.report-brand { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.by-google { font: 500 8.5pt var(--mono); letter-spacing: 0.03em; text-transform: uppercase; color: var(--accent-ink);
+  background: var(--tint); border: 1px solid var(--tint-line); border-radius: 6px; padding: 3px 9px; }
+.report-head h1 { font-size: 24pt; line-height: 1.1; font-weight: 600; letter-spacing: -0.04em; margin: 0 0 6px; }
+.report-head .source { margin: 0; }
+.stats.small b { font-size: 16pt; }
+table.data td.bad { color: var(--accent); font-weight: 600; }
+.issue-group { margin-bottom: 14px; }
+.group-title { break-after: avoid; }
+.group-title { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 2px; }
+.group-title span { color: var(--ink); margin-left: 4px; }
+.group-title span.bad { color: var(--accent); }
+.closing.slim .closing-text { padding: 10px 20px 0; }
+.closing.slim .contact b { margin-right: 12px; }
+.closing.slim img { height: 0.38in; margin-top: 8px; }

@@ -49,13 +49,22 @@ function problems(result) {
     }));
 }
 
+// Failed checks in Google's accessibility, SEO and best-practices categories, with how many spots on the page fail.
+function checkIssues(result, category) {
+  return (result.categories[category]?.auditRefs ?? []).map(ref => result.audits[ref.id])
+    .filter(audit => audit && audit.score !== null && audit.score < 0.9 && ['binary', 'numeric'].includes(audit.scoreDisplayMode))
+    .map(audit => ({ id: audit.id, title: audit.title, count: audit.details?.items?.length ?? 0 }));
+}
+
 function summarizeRun(body) {
   const result = body.lighthouseResult;
   return {
     performance: score(result, 'performance'), accessibility: score(result, 'accessibility'),
     bestPractices: score(result, 'best-practices'), seo: score(result, 'seo'),
     metrics: Object.fromEntries(Object.entries(metricIds).map(([name, id]) => [name, result.audits[id]?.numericValue ?? null])),
-    problems: problems(result), finalUrl: result.finalDisplayedUrl, lighthouseVersion: result.lighthouseVersion,
+    problems: problems(result),
+    checks: { accessibility: checkIssues(result, 'accessibility'), seo: checkIssues(result, 'seo'), bestPractices: checkIssues(result, 'best-practices') },
+    finalUrl: result.finalDisplayedUrl, lighthouseVersion: result.lighthouseVersion,
   };
 }
 
@@ -107,6 +116,7 @@ for (const page of pages) {
     band: scoreBand(medianScore),
     metrics: Object.fromEntries(Object.keys(metricIds).map(name => [name, median(summaries.map(s => s.metrics[name]).filter(v => v != null))])),
     problems: summaries[medianIndex].problems,
+    checks: summaries[medianIndex].checks,
     realVisitors: realVisitors(medianBody.loadingExperience),
     screenshot: screenshot ? `images/${page.type}-${strategy}.jpg` : null,
     checkYourselfUrl: `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(page.url)}&form_factor=${strategy}`,
@@ -148,7 +158,22 @@ const mainProblems = [...problemsById.values()].filter(p => !notFixable.has(p.id
   .map(p => ({ ...p, onEveryPage: p.pages.length === measured.length }))
   .sort((a, b) => b.pages.length - a.pages.length || b.maxSavingsMs - a.maxSavingsMs || b.maxSavingsKB - a.maxSavingsKB);
 
+// Accessibility, SEO and best-practice issues across pages, most widespread first.
+const checkProblems = {};
+for (const category of ['accessibility', 'seo', 'bestPractices']) {
+  const byId = new Map();
+  for (const page of measured) for (const issue of page.checks[category]) {
+    const entry = byId.get(issue.id) ?? { id: issue.id, title: issue.title, pages: [], count: 0 };
+    entry.pages.push(page.type);
+    entry.count += issue.count;
+    byId.set(issue.id, entry);
+  }
+  checkProblems[category] = [...byId.values()].map(p => ({ ...p, onEveryPage: p.pages.length === measured.length }))
+    .sort((a, b) => b.pages.length - a.pages.length || b.count - a.count);
+}
+
 const performanceScores = measured.map(p => p.scores.performance.median);
+const averageScore = name => Math.round(measured.reduce((sum, p) => sum + p.scores[name].median, 0) / measured.length);
 const worst = measured.reduce((a, b) => (b.scores.performance.median < a.scores.performance.median ? b : a), measured[0]);
 const output = {
   site, checkedAt: new Date().toISOString(), tool: 'Google PageSpeed Insights API v5 (Lighthouse on Google servers)',
@@ -157,6 +182,7 @@ const output = {
   summary: measured.length ? {
     pagesTested: measured.length,
     averagePerformance: Math.round(performanceScores.reduce((a, b) => a + b, 0) / performanceScores.length),
+    averageScores: { performance: averageScore('performance'), accessibility: averageScore('accessibility'), bestPractices: averageScore('bestPractices'), seo: averageScore('seo') },
     worstPage: { type: worst.type, url: worst.url, performance: worst.scores.performance.median },
     bands: { good: measured.filter(p => p.band === 'good').length, needsWork: measured.filter(p => p.band === 'needs-work').length, poor: measured.filter(p => p.band === 'poor').length },
     slowestMainContent: Math.max(...measured.map(p => p.metrics.LCP ?? 0)),
@@ -165,6 +191,7 @@ const output = {
   } : null,
   pages: pageResults,
   mainProblems,
+  checkProblems,
   realVisitors: { wholeSite: originVisitors, history: await visitorHistory() },
 };
 writeFileSync(`${folder}/results.json`, JSON.stringify(output, null, 2));

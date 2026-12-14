@@ -1,6 +1,6 @@
 ---
 name: site-audit
-description: Measures how fast any website is on phones with Google PageSpeed Insights (Google's own servers, 5 runs per page, middle result), across 4-5 typical pages (home, service, contact, pricing, blog), adds Google's real-visitor data when it exists, and turns it into a short branded PDF that clearly credits Google and lists the issues found (no fixes). Also compares a before and after check. Use this whenever the user wants to check, test, audit, score or benchmark a site's speed or performance, wants Lighthouse/PageSpeed numbers for a client or prospect, or wants to prove a new site is faster than the old one, even if they don't say "audit".
+description: Checks any website on phones with Google PageSpeed Insights: performance, accessibility, best practices and SEO (Google's own servers, 5 runs per page, middle result), across 4-5 typical pages (home, service, contact, pricing, blog), adds Google's real-visitor data when it exists, and turns it into a quick 2-page branded PDF that clearly credits Google and lists the issues found (no fixes). Also compares a before and after check. Use this whenever the user wants to check, test, audit, score or benchmark a site's speed, performance, accessibility or SEO, wants Lighthouse/PageSpeed numbers for a client or prospect, or wants to prove a new site is faster than the old one, even if they don't say "audit".
 ---
 
 # Site audit
@@ -19,12 +19,13 @@ Skill folder: the directory containing this file (real path `Projects/agent-skil
 
 ## What the report shows, and what it doesn't
 
-- Cover credits the tool: "Measured with Google PageSpeed Insights".
-- Google's results: average score, lowest page, main content time vs Google's 2.5 s target, a table with an "open" link to Google's own report for each page, phone screenshots. A source line names Lighthouse version, phone, and runs.
-- Real visitors (only when Google has enough Chrome traffic for the site): main content time, tap response, layout shifting.
-- What Google found: up to 6 issues, each a plain name, one sentence on what it means, and where it shows up. **No fixes or advice**: the user wants the report to state the facts and leave the solutions to the conversation.
+A quick 2-page read, no cover page:
+- Header: Simple Flow wordmark, a "Tested with Google PageSpeed Insights" badge, the site, date, and test details.
+- Google's four scores, averaged across pages: Performance, Accessibility, Best practices, SEO. Then a table per page with all four, the main content time, and an "open" link to Google's own report.
+- Real visitors (only when Google has enough Chrome traffic for the site).
+- What Google found, grouped by Performance, Accessibility, SEO and Best practices: a plain name, one sentence on what it means, and where it shows up. **No fixes or advice**: the report states the facts and leaves the solutions to the conversation.
 
-Keep it short. If an issue has no plain wording yet, the report falls back to Google's own title; add a line to `issueText` in `build-report.mjs` when that happens.
+If an issue has no plain wording yet, the report falls back to Google's own title; add it to `speedText`/`speedKind` or `checkText` in `build-report.mjs` when that happens.
 
 ## Good to know
 
