@@ -1,0 +1,127 @@
+/* Simple Flow client document style. It matches www.simple-flow.co: Geist type, dark ink, one orange accent,
+   hairline cells, orange numbered badges and the pixel alpine sunset. scripts/render.mjs injects this file into
+   every document, so documents only contain content and the classes listed in references/components.md. */
+
+@font-face { font-family: "Geist"; font-weight: 100 900; src: url("fonts/geist-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; font-weight: 100 900; src: url("fonts/geist-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Geist"; font-weight: 100 900; src: url("fonts/geist-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+:root {
+  --ink: #1b1c1e;
+  --gray: #55595f;
+  --muted: #8a8d92;
+  --line: #e4e3df;
+  --accent: #f15a13;
+  --accent-ink: #c2410c;
+  --tint: #fff4ec;
+  --tint-line: #fbd5bd;
+  --paper: #ffffff;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: Letter; margin: 0.85in 0.8in 0.9in;
+  @bottom-left { content: "Simple Flow  ·  simple-flow.co"; font: 500 8pt "Geist", sans-serif; color: #8a8d92; }
+  @bottom-right { content: counter(page); font: 500 8pt "Geist", sans-serif; color: #8a8d92; } }
+@page cover { margin: 0; @bottom-left { content: none } @bottom-right { content: none } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 10.5pt/1.55 "Geist", -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased; font-feature-settings: "ss01"; }
+p { margin: 0 0 0.75em; }
+strong, b { font-weight: 600; }
+a { color: var(--accent-ink); text-decoration: none; }
+code { font: 9pt var(--mono); background: #f4f3f0; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+em.hl, h1 em, h2 em { font-style: normal; color: var(--accent); }
+
+/* Cover: a full page with the wordmark, title, details and the alpine sunset along the bottom. */
+.cover { page: cover; height: 11in; display: flex; flex-direction: column; position: relative; overflow: hidden;
+  background-image: radial-gradient(#e9e7e2 0.9px, transparent 1px); background-size: 14px 14px; }
+.cover-top { display: flex; justify-content: space-between; align-items: center; padding: 0.55in 0.8in 0;
+  font-size: 9pt; color: var(--gray); }
+.wordmark { font-size: 15pt; font-weight: 600; letter-spacing: -0.047em; color: var(--ink); }
+.cover-main { padding: 1.7in 0.8in 0; text-align: center; }
+.kicker { display: inline-block; font: 500 8.5pt var(--mono); letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent-ink); background: var(--tint); border: 1px solid var(--tint-line); border-radius: 6px; padding: 3px 9px; margin-bottom: 22px; }
+.cover h1 { font-size: 40pt; line-height: 1.02; font-weight: 600; letter-spacing: -0.045em; margin: 0 auto 18px; max-width: 6.6in; text-wrap: balance; }
+.lede { font-size: 12.5pt; line-height: 1.5; color: var(--gray); max-width: 5.2in; margin: 0 auto; text-wrap: balance; }
+.meta { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0.55in 0.8in 0; border: 1px solid var(--line); background: #fff; }
+.meta > div { padding: 12px 16px; border-left: 1px solid var(--line); }
+.meta > div:first-child { border-left: 0; }
+.meta span { display: block; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 2px; }
+.meta b { font-size: 10.5pt; font-weight: 600; }
+.cover-art { margin-top: auto; width: 100%; display: block; image-rendering: pixelated; }
+
+/* Headings and sections. */
+h2 { font-size: 20pt; line-height: 1.15; font-weight: 600; letter-spacing: -0.035em; margin: 0 0 10px; break-after: avoid; }
+h3 { font-size: 12.5pt; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 6px; break-after: avoid; }
+.section { margin: 0 0 30px; }
+.section + .section { padding-top: 24px; border-top: 1px solid var(--line); }
+.page-break { break-before: page; }
+.intro { font-size: 11.5pt; color: var(--gray); }
+
+/* Big numbers in hairline cells, like the site's "3 days / 12+ / 27+ hrs" row. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(1.4in, 1fr)); border: 1px solid var(--line); margin: 14px 0 22px; break-inside: avoid; }
+.stats > div { padding: 14px 12px; text-align: center; border-left: 1px solid var(--line); }
+.stats > div:first-child { border-left: 0; }
+.stats b { display: block; font-size: 22pt; font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; }
+.stats b.bad { color: var(--accent); }
+.stats span { font-size: 8.5pt; color: var(--gray); }
+
+/* Numbered action cards: what to do, what it gives, a short why. */
+.step { display: grid; grid-template-columns: 34px 1fr; gap: 0 14px; padding: 16px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+.step-num { width: 34px; height: 26px; display: grid; place-items: center; font: 500 9pt var(--mono); color: var(--accent-ink);
+  background: var(--tint); border: 1px solid var(--tint-line); border-radius: 4px; margin-top: 1px; }
+.step h3 { margin-bottom: 8px; }
+.field { display: grid; grid-template-columns: 1.15in 1fr; gap: 10px; margin: 0 0 5px; }
+.field > span { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
+.field > p { margin: 0; }
+.tag { display: inline-block; vertical-align: 2px; margin-left: 6px; font: 500 7.5pt var(--mono); letter-spacing: 0.03em;
+  padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--gray); }
+.tag.found { color: var(--accent-ink); background: var(--tint); border-color: var(--tint-line); }
+
+/* A step (or any block) with a screenshot beside it, so a picture doesn't leave half a page empty. */
+.split { display: grid; grid-template-columns: 1fr 2.1in; gap: 24px; align-items: start; break-inside: avoid; }
+.split figure.shot { margin: 16px 0 0; }
+.split figure.shot img, .split figure.shot.phone img { max-height: 3.7in; }
+
+/* Callouts for warnings and important notes. */
+.note { border: 1px solid var(--tint-line); border-left: 3px solid var(--accent); background: var(--tint); border-radius: 6px;
+  padding: 12px 16px; margin: 16px 0; break-inside: avoid; }
+.note h3 { font-size: 11pt; margin-bottom: 4px; }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.note.plain { background: #faf9f7; border-color: var(--line); border-left-color: var(--ink); }
+
+/* Lists with small square orange markers, a nod to the pixel art. */
+ul { list-style: none; padding: 0; margin: 0 0 0.8em; }
+ul li { position: relative; padding-left: 16px; margin-bottom: 4px; }
+ul li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 5px; height: 5px; background: var(--accent); }
+ol { padding-left: 1.3em; margin: 0 0 0.8em; }
+ol li { margin-bottom: 4px; } ol li::marker { color: var(--accent-ink); font: 500 9pt var(--mono); }
+
+/* Screenshots: framed, captioned, never split across pages. */
+figure.shot { margin: 16px 0 20px; break-inside: avoid; text-align: center; }
+figure.shot img { max-width: 100%; max-height: 5.2in; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+figure.shot.phone img { max-height: 4.6in; border-radius: 18px; }
+figcaption { font-size: 8.5pt; color: var(--gray); margin-top: 7px; }
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: end; break-inside: avoid; margin: 16px 0 20px; }
+.shots figure.shot { margin: 0; }
+
+/* Tables with hairlines only. */
+table.data { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 9.5pt; break-inside: avoid; }
+table.data th { text-align: left; font-weight: 500; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+  border-bottom: 1px solid var(--ink); padding: 6px 10px 6px 0; }
+table.data td { border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0; vertical-align: top; }
+table.data td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Closing block: a compact sign-off with contact details over a thin slice of the sunset. */
+.closing { margin-top: 18px; break-inside: avoid; text-align: center; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.closing-text { padding: 16px 24px 0; }
+.closing h2 { font-size: 15pt; margin-bottom: 4px; }
+.closing p { color: var(--gray); max-width: 5.8in; margin: 0 auto 6px; }
+.contact { font-size: 9.5pt; color: var(--ink); }
+.contact span + span::before { content: "·"; margin: 0 9px; color: var(--muted); }
+.closing img { display: block; width: 100%; height: 0.62in; object-fit: cover; object-position: center 80%; image-rendering: pixelated; margin-top: 10px; }
