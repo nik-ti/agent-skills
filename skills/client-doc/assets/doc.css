@@ -155,3 +155,7 @@ table.data td.bad { color: var(--accent); font-weight: 600; }
 .closing.slim .closing-text { padding: 10px 20px 0; }
 .closing.slim .contact b { margin-right: 12px; }
 .closing.slim img { height: 0.38in; margin-top: 8px; }
+.group-title em.none { font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--gray); margin-left: 10px; }
+.issue-group:has(em.none) { margin-bottom: 8px; }
+.closing.slim { margin-top: 6px; }
+table.data.scores td { padding-top: 6px; padding-bottom: 6px; }

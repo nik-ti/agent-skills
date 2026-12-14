@@ -109,7 +109,7 @@ const words = ru ? {
   issues: 'Что нашёл Google', none: 'Проблем не найдено.',
   every: 'все страницы', some: (k, n) => `${k} из ${n} страниц`, upTo: s => `до ${s} дольше`, spots: n => `${n} мест`,
   closingTitle: 'Вопросы по отчёту?',
-  types: { home: 'Главная', service: 'Услуга / город', blog: 'Статья', pricing: 'Цены', contact: 'Контакты', other: 'Страница' },
+  types: { home: 'Главная', service: 'Услуга', city: 'Город', blog: 'Статья', pricing: 'Цены', contact: 'Контакты', other: 'Страница' },
 } : {
   title: `Website check: ${host}`, by: 'Tested with Google PageSpeed Insights',
   meta: (d, n, r, v) => `${d} · phone · ${n} pages · ${r} runs per page · Lighthouse ${v}`,
@@ -121,7 +121,7 @@ const words = ru ? {
   issues: 'What Google found', none: 'No issues found.',
   every: 'all pages', some: (k, n) => `${k} of ${n} pages`, upTo: s => `up to ${s} slower`, spots: n => `${n} spot${n === 1 ? '' : 's'}`,
   closingTitle: 'Questions about this report?',
-  types: { home: 'Home', service: 'Service / city', blog: 'Blog post', pricing: 'Pricing', contact: 'Contact', other: 'Page' },
+  types: { home: 'Home', service: 'Service', city: 'City page', blog: 'Blog post', pricing: 'Pricing', contact: 'Contact', other: 'Page' },
 };
 
 const seconds = ms => ms == null ? '—' : ru ? `${(ms / 1000).toFixed(1).replace('.', ',')} с` : `${(ms / 1000).toFixed(1)} s`;
@@ -152,7 +152,10 @@ const where = issue => (issue.onEveryPage ? words.every : words.some(issue.pages
 const issueRow = (name, explanation, meta) => `    <div class="issue"><div class="issue-head"><h3>${name}</h3><span class="issue-meta">${meta}</span></div>${explanation ? `<p>${explanation}</p>` : ''}</div>`;
 
 const seenSpeed = new Set();
+// Speed issues only count when they cost real time, or show up on a page Google scores below 90.
+const slowPages = new Set(pages.filter(p => p.scores.performance.median < 90).map(p => p.type));
 const speedIssues = data.mainProblems
+  .filter(p => p.maxSavingsMs >= 300 || p.pages.some(type => slowPages.has(type)))
   .filter(p => { const kind = speedKind[p.id] ?? p.id; if (seenSpeed.has(kind)) return false; seenSpeed.add(kind); return true; }).slice(0, 5)
   .map(p => {
     const [name, explanation] = speedKind[p.id] ? speedText[speedKind[p.id]][L] : [p.title, ''];
@@ -165,8 +168,8 @@ const checkRows = category => {
 };
 const issueGroups = { performance: speedIssues, accessibility: checkRows('accessibility'), seo: checkRows('seo'), bestPractices: checkRows('bestPractices') };
 const issueSections = ['performance', 'accessibility', 'seo', 'bestPractices'].map(c => `  <div class="issue-group">
-    <h3 class="group-title">${words.categories[c]} <span${flag(averages[c])}>${averages[c]}</span></h3>
-${issueGroups[c].length ? issueGroups[c].join('\n') : `    <p class="source">${words.none}</p>`}
+    <h3 class="group-title">${words.categories[c]} <span${flag(averages[c])}>${averages[c]}</span>${issueGroups[c].length ? '' : `<em class="none">${words.none}</em>`}</h3>
+${issueGroups[c].join('\n')}
   </div>`).join('\n');
 
 const html = `<!doctype html>

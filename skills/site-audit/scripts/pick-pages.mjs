@@ -1,4 +1,4 @@
-// Suggests which pages of a website to test: one page of each type (home, a service or city page,
+// Suggests which pages of a website to test: one page of each type (home, a service page, a city page,
 // a blog post, pricing, contact or quote). It reads the site's sitemap, or the home page links if there is none,
 // and writes pages.json. Review and edit that file before running the audit; sites name pages differently.
 // Usage: node scripts/pick-pages.mjs <site url> <output folder>
@@ -46,10 +46,13 @@ async function homeLinks() {
     .filter(u => u && new URL(u).host === home.host).map(url => ({ url, lastmod: '', from: 'home page links' }));
 }
 
+// City pages live under a folder like /locations/ or /service-areas/ (the folder's own index page doesn't count).
+const cityPath = /\/(locations?|areas?|service-areas?|cities|city)\/[^/]+/i;
 const types = [
   { type: 'contact', label: 'Contact or quote page', match: p => /\/(contact|quote|get-a-quote|estimate|free-estimate|book|booking|request)/i.test(p.path) },
-  { type: 'service', label: 'Service or city page', match: p => /(movers?-|moving-|\/services?\/|\/locations?\/|\/areas?\/|\/service-area|\/city\/|-movers\/?$)/i.test(p.path) && !/(blog|news)/i.test(p.path) },
-  { type: 'pricing', label: 'Pricing page', match: p => /\/(pricing|prices|rates|cost)/i.test(p.path) },
+  { type: 'service', label: 'Service page', match: p => /(movers?-|moving-|-moving\/?$|\/services?\/|-movers\/?$)/i.test(p.path) && !cityPath.test(p.path) && !/(blog|news|guides?|articles?|resources)/i.test(p.path) },
+  { type: 'city', label: 'City page', match: p => cityPath.test(p.path) },
+  { type: 'pricing', label: 'Pricing page', match: p => /\/(pricing|prices|rates|costs?)(\/|-|$)/i.test(p.path) },
   { type: 'blog', label: 'Blog post', match: p => /post-sitemap|\/(blog|news|guides?|articles?|resources)\/.+|\/\d{4}\/\d{2}\//i.test(p.path + ' ' + p.from) },
 ];
 
